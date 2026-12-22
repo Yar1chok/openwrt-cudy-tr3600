@@ -1,0 +1,39 @@
+Subject: [PATCH] wifi: mt76: mt7996: always fill the TXWI for 802.3 frames
+
+When the host leaves the TXWI of a hardware-encapsulated 802.3 frame empty,
+the firmware has to build it on its own. With mt7990 this limits IPv4
+downloads from WAN to Wi-Fi clients to 20-60 Mbit/s, while upload and local
+traffic are not affected.
+
+Fill the TXWI and set MT_CT_INFO_APPLY_TXD for every frame.
+
+Link: https://github.com/openwrt/mt76/issues/1043
+---
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -1131,10 +1131,8 @@
+ 
+ 	pid = mt76_tx_status_skb_add(mdev, wcid, tx_info->skb);
+ 	memset(txwi_ptr, 0, MT_TXD_SIZE);
+-	/* Transmit non qos data by 802.11 header and need to fill txd by host*/
+-	if (!is_8023 || pid >= MT_PACKET_ID_FIRST)
+-		mt7996_mac_write_txwi(dev, txwi_ptr, tx_info->skb, wcid, key,
+-				      pid, qid, 0, link_id);
++	mt7996_mac_write_txwi(dev, txwi_ptr, tx_info->skb, wcid, key,
++			      pid, qid, 0, link_id);
+ 
+ 	/* MT7996 and MT7992 require driver to provide the MAC TXP for AddBA
+ 	 * req
+@@ -1182,10 +1180,8 @@
+ 		}
+ 		txp->fw.nbuf = nbuf;
+ 
+-		txp->fw.flags = cpu_to_le16(MT_CT_INFO_FROM_HOST);
+-
+-		if (!is_8023 || pid >= MT_PACKET_ID_FIRST)
+-			txp->fw.flags |= cpu_to_le16(MT_CT_INFO_APPLY_TXD);
++		txp->fw.flags = cpu_to_le16(MT_CT_INFO_FROM_HOST |
++					    MT_CT_INFO_APPLY_TXD);
+ 
+ 		if (!key)
+ 			txp->fw.flags |= cpu_to_le16(MT_CT_INFO_NONE_CIPHER_FRAME);
