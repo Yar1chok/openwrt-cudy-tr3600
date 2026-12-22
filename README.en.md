@@ -5,8 +5,14 @@
 OpenWrt 25.12.7 build for the Cudy TR3600 v1 (MT7987B, Wi-Fi 7) with everything
 [podkop](https://github.com/itdoginfo/podkop) needs. Official OpenWrt releases do not support this router yet.
 
-> **Status:** build `v25.12.7-1` is tested on a TR3600 v1 (TR3600_EU V1.0): WAN, 2.4 and 5 GHz Wi-Fi, podkop. USB is
-> untested. Later builds are not tested on a device yet. Hardware revision v1 only. Flash at your own risk.
+![WAN: tested](https://img.shields.io/badge/WAN-tested-brightgreen)
+![Wi-Fi 2.4 GHz: tested](https://img.shields.io/badge/Wi--Fi%202.4%20GHz-tested-brightgreen)
+![Wi-Fi 5 GHz: tested](https://img.shields.io/badge/Wi--Fi%205%20GHz-tested-brightgreen)
+![podkop: tested](https://img.shields.io/badge/podkop-tested-brightgreen)
+![USB: untested](https://img.shields.io/badge/USB-untested-lightgrey)
+
+> Tested build: `v25.12.7-1` on a TR3600 v1 (TR3600_EU V1.0). Later builds are not tested on a device yet.
+> Hardware revision v1 only. Flash at your own risk.
 
 ## What is inside
 

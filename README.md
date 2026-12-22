@@ -5,8 +5,14 @@
 Сборка OpenWrt 25.12.7 для Cudy TR3600 v1 (MT7987B, Wi-Fi 7), в которой есть всё нужное для
 [podkop](https://github.com/itdoginfo/podkop). В официальных релизах OpenWrt этого роутера пока нет.
 
-> **Статус:** сборка `v25.12.7-1` проверена на TR3600 v1 (TR3600_EU V1.0): WAN, Wi-Fi 2,4 и 5 ГГц, podkop. USB не
-> проверялся. Следующие сборки на устройстве ещё не проверены. Только для ревизии v1. Прошивка на свой страх и риск.
+![WAN: проверено](https://img.shields.io/badge/WAN-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%BE-brightgreen)
+![Wi-Fi 2,4 ГГц: проверено](https://img.shields.io/badge/Wi--Fi%202%2C4%20%D0%93%D0%93%D1%86-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%BE-brightgreen)
+![Wi-Fi 5 ГГц: проверено](https://img.shields.io/badge/Wi--Fi%205%20%D0%93%D0%93%D1%86-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%BE-brightgreen)
+![podkop: проверено](https://img.shields.io/badge/podkop-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%B5%D0%BD%D0%BE-brightgreen)
+![USB: не проверялся](https://img.shields.io/badge/USB-%D0%BD%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8F%D0%BB%D1%81%D1%8F-lightgrey)
+
+> Проверена сборка `v25.12.7-1` на TR3600 v1 (TR3600_EU V1.0), следующие на устройстве ещё не проверены.
+> Только для ревизии v1. Прошивка на свой страх и риск.
 
 ## Что внутри
 
