@@ -1,42 +1,43 @@
-# OpenWrt for Cudy TR3600 v1
+# OpenWrt для Cudy TR3600 v1
 
-**English** | [Русский](README.ru.md)
+**Русский** | [English](README.en.md)
 
-OpenWrt 25.12.7 build for the Cudy TR3600 v1 (MT7987B, Wi-Fi 7) with everything
-[podkop](https://github.com/itdoginfo/podkop) needs. Official OpenWrt releases do not support this router yet.
+Сборка OpenWrt 25.12.7 для Cudy TR3600 v1 (MT7987B, Wi-Fi 7), в которой есть всё нужное для
+[podkop](https://github.com/itdoginfo/podkop). В официальных релизах OpenWrt этого роутера пока нет.
 
-> **Status:** not yet tested on a real device. Hardware revision v1 only. Flash at your own risk.
+> **Статус:** на реальном устройстве ещё не проверена. Только для ревизии v1. Прошивка на свой страх и риск.
 
-## What is inside
+## Что внутри
 
-- OpenWrt from the official repository, pinned to the `v25.12.7` tag
-- TR3600 support from [openwrt#25860](https://github.com/openwrt/openwrt/pull/25860)
-- WAN fix for 1 Gbit/s links, as in [openwrt#25996](https://github.com/openwrt/openwrt/pull/25996)
-- Wi-Fi fix for clients failing to connect after a restart, from [mt76](https://github.com/openwrt/mt76/commit/da2c90d2)
-- sing-box and the kernel modules podkop needs, WireGuard, LuCI in English and Russian
+- OpenWrt из официального репозитория, зафиксирован тег `v25.12.7`
+- Поддержка TR3600 из [openwrt#25860](https://github.com/openwrt/openwrt/pull/25860)
+- Исправление WAN на линке 1 Гбит/с, как в [openwrt#25996](https://github.com/openwrt/openwrt/pull/25996)
+- Исправление Wi-Fi, из-за которого клиенты не подключались после перезапуска, из [mt76](https://github.com/openwrt/mt76/commit/da2c90d2)
+- sing-box и модули ядра для podkop, WireGuard, LuCI на русском и английском
 
-Podkop itself is not included: install it after flashing.
+Самого podkop в прошивке нет, он ставится после неё.
 
-## Installation
+## Установка
 
-1. Download `Develop_files_for_TR3600.zip` from [Cudy](https://www.cudy.com/cdn/shop/files/Develop_files_for_TR3600.zip)
-   and flash the firmware from it in the stock web interface at `192.168.10.1`.
-2. Open `http://192.168.1.1` and flash `*-squashfs-sysupgrade.bin` from Releases **without keeping settings**.
-3. Connect by cable to the LAN port and open `http://192.168.2.1`, user `root`, no password. Set a password.
-   Wi-Fi is off by default.
-4. Install podkop by following [its instructions](https://github.com/itdoginfo/podkop).
+1. Скачать `Develop_files_for_TR3600.zip` с сайта [Cudy](https://www.cudy.com/cdn/shop/files/Develop_files_for_TR3600.zip)
+   и установить прошивку из него через заводскую панель `192.168.10.1`.
+2. Открыть `http://192.168.1.1` и установить `*-squashfs-sysupgrade.bin` из Releases **без сохранения настроек**.
+3. Подключиться кабелем к порту LAN и открыть `http://192.168.2.1`, пользователь `root`, пароля нет. Задать пароль.
+   Wi-Fi по умолчанию выключен.
+4. Установить podkop по [его инструкции](https://github.com/itdoginfo/podkop).
 
-Check the downloaded file against `sha256sums` before flashing.
+Перед прошивкой сверить скачанный файл с `sha256sums`.
 
-## Building
+## Сборка
 
-Run the **Build firmware** workflow on the Actions tab. Packages are listed in [`config`](config),
-source changes are in [`patches`](patches).
+Прошивка компилируется из официальных исходников OpenWrt, чужие готовые сборки не используются.
+Запустить **Build firmware** на вкладке Actions. Пакеты перечислены в [`config`](config),
+изменения исходников лежат в [`patches`](patches).
 
-## Credits
+## Благодарности
 
-- Chukun Pan: TR3600 support
-- Felix Fietkau: Wi-Fi fix
+- Chukun Pan: поддержка TR3600
+- Felix Fietkau: исправление Wi-Fi
 - [OpenWrt](https://github.com/openwrt/openwrt)
 
-This project is not affiliated with Cudy or OpenWrt. License: [GPL-2.0](LICENSE).
+Проект не связан с Cudy и OpenWrt. Лицензия: [GPL-2.0](LICENSE).
