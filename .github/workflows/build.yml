@@ -1,0 +1,67 @@
+name: Build firmware
+
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+env:
+  OPENWRT_VERSION: v25.12.7
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang flex bison gawk gcc-multilib g++-multilib \
+            gettext git libncurses-dev libssl-dev python3-setuptools rsync swig unzip zlib1g-dev \
+            file wget zstd
+
+      - name: Clone OpenWrt
+        run: git clone --depth 1 -b "$OPENWRT_VERSION" https://github.com/openwrt/openwrt.git
+
+      - name: Apply patches
+        run: |
+          git -C openwrt apply --verbose "$PWD"/patches/openwrt/*.patch
+          cp patches/mt76/*.patch openwrt/package/kernel/mt76/patches/
+
+      - name: Install feeds
+        working-directory: openwrt
+        run: |
+          ./scripts/feeds update -a
+          ./scripts/feeds install -a
+
+      - name: Configure
+        working-directory: openwrt
+        run: |
+          cp ../config .config
+          make defconfig
+          grep '^CONFIG_' ../config | while read -r option; do
+            grep -qxF "$option" .config || { echo "Missing in .config: $option"; exit 1; }
+          done
+
+      - name: Download sources
+        working-directory: openwrt
+        run: make download -j8
+
+      - name: Build
+        working-directory: openwrt
+        run: make -j"$(nproc)" || make -j1 V=s
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir release
+          cp openwrt/bin/targets/mediatek/filogic/*cudy_tr3600-v1* release/
+          cd release
+          sha256sum -- * > sha256sums
+          gh release create "$OPENWRT_VERSION-${{ github.run_number }}" ./* \
+            --title "OpenWrt $OPENWRT_VERSION for Cudy TR3600 v1, build ${{ github.run_number }}"
